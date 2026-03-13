@@ -1,0 +1,315 @@
+/* Color Palette & Variables */
+:root {
+    --pink-soft: #F7E1E1;
+    --pink-accent: #EAC7C7;
+    --cocoa-dark: #4E342E;
+    --cocoa-light: #7B5E57;
+    --cream-bg: #FFF9F9;
+    --banana: #FDF2B3;
+    --strawberry: #F4C2C2;
+    --almond: #E6D5C3;
+}
+
+/* Reset and Layout */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--cream-bg);
+    color: var(--cocoa-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, .logo {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: rgba(255, 249, 249, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo Container Alignment */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Space between the circle and the text */
+    cursor: pointer;
+}
+
+/* The Small Circle Logo */
+.circle-logo {
+    width: 120px;
+    height: 90px;
+    border-radius: 50%; /* Makes it a perfect circle */
+    object-fit: cover;
+    background-color: var(--pink-accent); /* Fallback color */
+    border: 2px solid var(--pink-soft);
+    transition: transform 0.3s ease;
+}
+
+.logo-container:hover .circle-logo {
+    transform: rotate(15deg) scale(1.1); /* Subtle "cozy" animation */
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--cocoa-dark);
+    letter-spacing: 1px;
+    margin: 0; /* Remove default margins */
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--cocoa-dark);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--cocoa-light);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink-accent);
+}
+
+.cart-btn {
+    background: none; 
+    border: 1.5px solid var(--cocoa-light); 
+    padding: 8px 20px; 
+    border-radius: 25px; 
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    transition: 0.3s;
+}
+
+.cart-btn:hover {
+    background: var(--cocoa-dark);
+    color: white;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+    background: linear-gradient(135deg, var(--pink-soft) 0%, var(--cream-bg) 100%);
+    min-height: 80vh;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero-content em {
+    color: var(--cocoa-light);
+    font-style: italic;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 35px;
+    color: var(--cocoa-light);
+    max-width: 450px;
+}
+
+.btn-main {
+    background-color: var(--cocoa-dark);
+    color: white;
+    padding: 18px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(78, 52, 46, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-main:hover {
+    transform: translateY(-3px);
+    background-color: var(--cocoa-light);
+    box-shadow: 0 8px 25px rgba(78, 52, 46, 0.3);
+}
+
+/* Product Section */
+.products {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.products h2 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--cocoa-light);
+    margin-bottom: 50px;
+    font-style: italic;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+/* Cards */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 35px;
+    box-shadow: 0 10px 30px rgba(78, 52, 46, 0.03);
+    transition: all 0.4s ease;
+    border: 1px solid rgba(234, 199, 199, 0.3);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(234, 199, 199, 0.5);
+}
+
+.img-box {
+    height: 220px;
+    width: 100%;
+    border-radius: 25px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Specific Flavors */
+.bg-banana { background-color: var(--banana); }
+.bg-strawberry { background-color: var(--strawberry); }
+.bg-almond { background-color: var(--almond); }
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: var(--cocoa-light);
+    margin-bottom: 20px;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-content h1 { font-size: 2.5rem; }
+    .hero { text-align: center; justify-content: center; }
+}
+
+/* Container for the animated elements */
+.hero-images-animated {
+    position: absolute;
+    right: 8%; /* Align with right margin of hero */
+    top: 50%;
+    transform: translateY(-50%); /* Centers the group vertically */
+    width: 40%; /* Takes up roughly the marked circle space */
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* Space between the smileys */
+}
+
+/* Common styles for all smileys */
+.hero-images-animated img {
+    height: 150px; /* Adjust smiley size here */
+    width: 150px;
+    
+}
+
+/* Class to apply the basic floating animation */
+.floating {
+    animation-name: floating;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+}
+
+/* Define the vertical floating movement */
+@keyframes floating {
+    0% { transform: translate(0, 0px); }
+    50% { transform: translate(0, 15px); }
+    100% { transform: translate(0, 0px); }
+}
+
+/* Individual adjustments for the "smooth and cozy" vibe */
+.banana {
+    margin-top: -30px; /* Position slightly higher */
+}
+
+.strawberry {
+    animation-delay: 0.5s; /* Offset animation so they don't move together */
+}
+
+.almond {
+    margin-top: 30px; /* Position slightly lower */
+    animation-delay: 1s;
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-bottom: 150px; /* Make space for images on mobile */
+    }
+    
+    .hero-images-animated {
+        position: relative;
+        right: 0;
+        top: 0;
+        width: 100%;
+        transform: none;
+        margin-top: 40px;
+    }
+    
+    .banana, .strawberry, .almond { margin: 0; } /* Reset spacing on mobile */
+}
+
+/* Specific styles for positioning and sizing the new almond image */
+.hero-images-animated .Happy Almond {
+    height: 180px; /* Size the almond image, adjust as needed */
+    width: 200px;
+    margin-top: 20px; /* Vertically position the almond */
+    animation-delay: 1s; /* Offset the start of its animation */
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Pure Cocoa Launching Soon</title>
+    <link rel="stylesheet" href="shop-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="announcement-bar">
+        ✨ Our Online Shop Opens Soon! Get Ready for Healthy Indulgence ✨
+    </div>
+
+   <nav class="navbar">
+        <div class="logo-container">
+            <img src="logo1.jpeg" alt="Pure Cocoa Logo" class="circle-logo">
+            <span class="logo">Nutro bites</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html" class="active">Shop</a></li>
+            <li><a href="#">Our Story</a></li>
+        </ul>
+        <button class="cart-btn">Notify Me</button>
+    </nav>
+
+    <main class="shop-hero">
+        <div class="launch-container">
+            <span class="badge">Limited Edition Launch</span>
+            <h1>Something Delicious <br>is <em>Coming Soon</em></h1>
+            <p>We are currently perfecting our Banana, Strawberry, and Almond healthy chocolate bars. Join the waitlist to get notified the second we go live!</p>
+
+            <div id="timer" class="timer">
+                <div class="time-segment">
+                    <span id="days">00</span>
+                    <label>Days</label>
+                </div>
+                <div class="time-segment">
+                    <span id="hours">00</span>
+                    <label>Hours</label>
+                </div>
+                <div class="time-segment">
+                    <span id="minutes">00</span>
+                    <label>Mins</label>
+                </div>
+                <div class="time-segment">
+                    <span id="seconds">00</span>
+                    <label>Secs</label>
+                </div>
+            </div>
+
+            <form class="notify-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit" class="btn-shop">Notify Me</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // Set the date we're counting down to
+        // CHANGE THIS DATE to your actual launch date
+        const countdownDate = new Date("June 7, 2026 00:00:00").getTime();
+
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+
+            // Calculations for days, hours, minutes and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Output the result in the elements
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+            // If the countdown is over
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("timer").innerHTML = "<h3>WE ARE OPEN!</h3>";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
